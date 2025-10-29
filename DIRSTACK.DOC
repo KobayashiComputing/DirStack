@@ -1,0 +1,98 @@
+ 
+DIRSTACK, v1.4  -  15 Nov 1990
+ 
+    Author          : George J. Anderson, Jr. 
+                      1000 Moorefield Creek Road 
+                      Vienna, Virginia   22180 
+                      (703) 281-4216 
+ 
+    First Release   : Version 1.0  -  18 June 1988
+ 
+    NOTICE          : (C)Copyright 1988, 1990 by George J. Anderson, Jr. 
+                      All rights reserved. 
+
+                      Copyrights apply to all portions of the DIRSTACK
+                      system and documentation.
+
+
+                      This software is NOT released into the public domain.
+                      The current version is provided free of charge by the 
+                      author and may be used and distributed freely, so long
+                      as no fee is charged for this use or distribution and 
+                      the program(s) and documentation file(s) are distrib- 
+                      uted together and unmodified in any way. 
+                       
+                      THE AUTHOR PROVIDES NO WARRANTY OF ANY KIND FOR ANY 
+                      REASON UNDER ANY CIRCUMSTANCES.   
+ 
+ 
+RATIONALE: 
+ 
+      This program exists because I wanted an easy way to goto and return
+      from directories on other disks, both in batch files and in interactive
+      use.  A memory resident stack of directories accomplishes this very
+      effectively.  Several other directory stacking utilities exist and I 
+      have tried most of them.  The general way of handling the stack is
+      to use either the DOS environment or a disk file to store the paths of
+      previous directories.  I did not like the approach of using the DOS
+      environment because I already use it heavily and did not want to run
+      out of environment space at a critical time.  Using a disk file was
+      a possibility, but that increases response time; also, one of the 
+      requirements was to minimize disk access.
+
+INSTALLATION AND USE:
+
+      Installation is straightforward - just type DIRSTACK at the DOS prompt,
+      for example:
+                          C:\DIRSTACK<cr>
+
+      See random notes below for additionaly information.
+
+      Usage is equally straightforward.  To change to a new drive and/or
+      directory, just use PUSH; to return to the previous drive/directory,
+      just use POP, as in the following example session (note that user
+      input is in lowercase and computer response is in UPPERcase):
+
+                          C:\push d:\data
+                          D:\DATA push e:\
+                          E:\push c:\tools\lib
+                          C:\TOOLS\LIB push mylib
+                          C:\TOOLS\LIB\MYLIB push \dos
+                          C:\DOS
+                          C:\DOS pop
+                          C:\TOOLS\LIB\MYLIB pop
+                          C:\TOOLS\LIB pop
+                          E:\pop
+                          D:\DATA pop
+                          C:\
+
+      Notice that command line parameters for PUSH are the same as for the
+      DOS CD command, and that POP does not take any parameters at all.
+
+
+RANDOM NOTES: 
+
+      - DIRSTACK.EXE installs the memory resident directory stack as a TSR.
+        It uses interrupt 60h but chains to the original vector if called
+        as an interrupt (PUSH and POP use 60h only to locate the stack, they
+        do not actually call it as an interrupt).  It should therefore be 
+        installed AFTER other TSRs which use vector 60h, but it can be in-
+        stalled before any that do not use this vector.
+
+      - The current version is limited to a stack size of 10 paths. This
+	may or may not be changed in future versions.
+
+      - The current version cannot be uninstalled.  This may or may not be
+        changed in future versions.
+
+      - Please send problem reports, comments and suggestions to the above
+        address, or send BIXmail to GANDERSON.
+
+
+
+KUDOS: 
+
+      Commercial software mentioned is either copyrighted or trademarked 
+      or whatever by the appropriate parties. 
+
+

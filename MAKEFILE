@@ -1,0 +1,27 @@
+# This is the MAKE file for DirStack using Turbo C++ & Turbo Assembler
+
+
+all: dirstack.exe push.exe pop.exe
+
+dirstack.exe: dirstack.asm
+	tasm dirstack
+	tlink dirstack
+
+stack.obj: stack.c stack.h
+	tcc -K -c stack
+
+set_path.obj: set_path.c
+	tcc -K -c set_path
+
+push.obj: push.c stack.h cright.h
+	tcc -K -c push
+
+push.exe: push.obj stack.obj set_path.obj
+	tcc push.obj stack.obj set_path.obj
+
+pop.obj: pop.c stack.h cright.h
+	tcc -K -c pop
+
+pop.exe: pop.obj stack.obj set_path.obj
+	tcc pop.obj stack.obj set_path.obj
+

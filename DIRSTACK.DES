@@ -1,0 +1,8 @@
+BINARY  TSR Directory Stacking Utility, unzip with PKZip 1.10.
+Memory resident directory path stack with transient PUSH and POP.  Much
+like the other directory stackers, but does not use environment space
+or disk file.  Current version holds up to 10 paths at a time.  This
+software is provided free by the author for personal use, but it is not
+released into the public domain.  May be copied and distributed freely
+for non-commercial use.
+
